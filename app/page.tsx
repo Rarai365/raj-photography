@@ -1,16 +1,17 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import PhotoCard from '@/components/PhotoCard';
-import { featured } from '@/lib/photos';
+import { getFeatured } from '@/lib/photos';
+import { homeContent as home } from '@/lib/content';
 
-export default function Home() {
-  const feature = featured(6);
+export default async function Home() {
+  const feature = await getFeatured(6);
 
   return (
     <div>
       <section className="relative h-[92vh] min-h-[560px] w-full overflow-hidden">
         <Image
-          src="/images/work/group-05.jpg"
+          src={home.background}
           alt="Raj Photography"
           fill
           priority
@@ -20,16 +21,19 @@ export default function Home() {
 
         <div className="relative z-10 h-full mx-auto max-w-6xl px-6 sm:px-10 flex flex-col justify-end pb-24">
           <p className="text-xs uppercase tracking-[0.35em] text-brass mb-4">
-            Photography Studio
+            {home.eyebrow}
           </p>
           <h1 className="font-display text-5xl sm:text-7xl leading-[1.05] max-w-3xl">
-            Light, held still —
-            <br />
-            Raj Photography.
+            {home.heading_line_1}
+            {home.heading_line_2 && (
+              <>
+                <br />
+                {home.heading_line_2}
+              </>
+            )}
           </h1>
           <p className="mt-6 max-w-md text-mute text-sm leading-relaxed">
-            Portraits, group moments, ceremony, and candid documentary work
-            rooted in patience, natural light, and honest moments.
+            {home.intro}
           </p>
           <div className="mt-10 flex gap-6">
             <Link
@@ -54,7 +58,9 @@ export default function Home() {
             <p className="text-xs uppercase tracking-[0.3em] text-brass mb-3">
               Selected
             </p>
-            <h2 className="font-display text-3xl sm:text-4xl">Featured Work</h2>
+            <h2 className="font-display text-3xl sm:text-4xl">
+              {home.featured_heading}
+            </h2>
           </div>
           <Link
             href="/work"
@@ -73,15 +79,11 @@ export default function Home() {
 
       <section className="border-t border-line">
         <div className="mx-auto max-w-6xl px-6 sm:px-10 py-24 grid sm:grid-cols-3 gap-10">
-          {[
-            { n: '01', t: 'On location or in studio', d: 'Shoots tailored to the story — natural settings or controlled light, whichever serves the frame.' },
-            { n: '02', t: 'Careful, unhurried editing', d: 'Every set is hand-graded for tone and consistency before delivery.' },
-            { n: '03', t: 'Full-resolution delivery', d: 'Private online gallery with print-ready files, delivered within two weeks.' },
-          ].map((item) => (
-            <div key={item.n}>
-              <p className="font-display text-brass text-lg mb-3">{item.n}</p>
-              <h3 className="text-sm uppercase tracking-[0.15em] mb-3">{item.t}</h3>
-              <p className="text-mute text-sm leading-relaxed">{item.d}</p>
+          {home.services.map((item, i) => (
+            <div key={item.title}>
+              <p className="font-display text-brass text-lg mb-3">{String(i + 1).padStart(2, '0')}</p>
+              <h3 className="text-sm uppercase tracking-[0.15em] mb-3">{item.title}</h3>
+              <p className="text-mute text-sm leading-relaxed">{item.text}</p>
             </div>
           ))}
         </div>
