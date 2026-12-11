@@ -1,6 +1,12 @@
 {
   "items": [
     {
+      "image": "/images/uploads/dsc02673-2.webp",
+      "title": "smile",
+      "category": "group",
+      "featured": true
+    },
+    {
       "image": "/images/work/portrait-01.jpg",
       "title": "In Prayer",
       "category": "portrait",
