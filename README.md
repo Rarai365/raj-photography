@@ -11,34 +11,23 @@ npm run dev
 
 Open http://localhost:3000.
 
+## Editing the site (no code)
+
+Photos, the home background, About page and contact info are edited at
+**`/admin`** (Sveltia CMS). See [ADMIN-GUIDE.md](ADMIN-GUIDE.md).
+
 ## Structure
 
 - `app/` — pages: home, `/work` (gallery), `/about`, `/contact`
 - `components/` — `Nav`, `Footer`, `Gallery` (filterable), `PhotoCard`, `ContactForm`
-- `lib/photos.ts` + `lib/photo-manifest.json` — photo data (category, title, src, dimensions)
-- `public/images/work/` — the photos themselves
-
-## Adding / swapping photos
-
-1. Drop your images into `public/images/work/` (jpg/png/webp all work).
-2. Add or edit an entry in `lib/photo-manifest.json` — each needs `src`,
-   `category` (`portrait` | `group` | `ceremony` | `candid` — or add a new
-   one, see below), `w`/`h` (actual pixel dimensions, used to preserve
-   aspect ratio), and `title`.
-3. To add a new category, add it to the `Category` type and the
-   `categories` array in `lib/photos.ts` — the filter buttons on `/work`
-   pick it up automatically.
-
-Tip: `sips -g pixelWidth -g pixelHeight <file>` (macOS) gets you the exact
-`w`/`h` for the manifest.
-
-## Editing text/contact info
-
-- Brand name, nav links: `components/Nav.tsx`, `components/Footer.tsx`
-- Email address: `components/Footer.tsx`, `components/ContactForm.tsx`, `app/contact/page.tsx`
-- Bio, timeline, kit list: `app/about/page.tsx`
-- Hero image / hero copy: `app/page.tsx`
-- About page portrait: `app/about/page.tsx`
+- `content/` — editable content (JSON), written by the admin:
+  - `photos.json` — gallery photos (image, title, category, featured)
+  - `home.json`, `about.json`, `contact.json` — page text and images
+  - `gallery.json` — Work page heading and filter categories
+- `lib/content.ts` — typed access to the content files
+- `lib/photos.ts` — loads photos and reads image dimensions with `sharp` at build time
+- `public/admin/` — the admin page (`index.html`) and its forms (`config.yml`)
+- `public/images/work/` — original photos; `public/images/uploads/` — admin uploads
 
 ## Deploying
 

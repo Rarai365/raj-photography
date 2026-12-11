@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import ContactForm from '@/components/ContactForm';
+import { contactContent as contact } from '@/lib/content';
 
 export const metadata: Metadata = {
   title: 'Contact — Raj Photography',
@@ -14,61 +15,75 @@ export default function ContactPage() {
             Contact
           </p>
           <h1 className="font-display text-4xl sm:text-5xl mb-8">
-            Let&rsquo;s make something.
+            {contact.heading}
           </h1>
           <p className="text-mute text-sm leading-relaxed max-w-sm mb-12">
-            Currently booking portrait and event sessions. Send a few
-            details about your project and expect a reply within two
-            business days.
+            {contact.intro}
           </p>
 
           <dl className="space-y-6 text-sm">
-            <div>
-              <dt className="text-xs uppercase tracking-[0.2em] text-mute mb-1">
-                Email
-              </dt>
-              <dd>
-                <a
-                  href="mailto:rajeshbantawarai90@gmail.com"
-                  className="hover:text-brass transition-colors"
-                >
-                  rajeshbantawarai90@gmail.com
-                </a>
-              </dd>
-            </div>
-            <div>
-              <dt className="text-xs uppercase tracking-[0.2em] text-mute mb-1">
-                Studio
-              </dt>
-              <dd className="text-mute">Available for travel worldwide</dd>
-            </div>
-            <div>
-              <dt className="text-xs uppercase tracking-[0.2em] text-mute mb-1">
-                Social
-              </dt>
-              <dd className="flex gap-6 mt-1">
-                <a
-                  href="https://www.instagram.com/immmrajesh_rai/"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="hover:text-brass transition-colors"
-                >
-                  Instagram
-                </a>
-                <a
-                  href="https://www.behance.net"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="hover:text-brass transition-colors"
-                >
-                  Behance
-                </a>
-              </dd>
-            </div>
+            {contact.email && (
+              <div>
+                <dt className="text-xs uppercase tracking-[0.2em] text-mute mb-1">
+                  Email
+                </dt>
+                <dd>
+                  <a
+                    href={`mailto:${contact.email}`}
+                    className="hover:text-brass transition-colors"
+                  >
+                    {contact.email}
+                  </a>
+                </dd>
+              </div>
+            )}
+            {contact.phone && (
+              <div>
+                <dt className="text-xs uppercase tracking-[0.2em] text-mute mb-1">
+                  Phone
+                </dt>
+                <dd>
+                  <a
+                    href={`tel:${contact.phone.replace(/\s+/g, '')}`}
+                    className="hover:text-brass transition-colors"
+                  >
+                    {contact.phone}
+                  </a>
+                </dd>
+              </div>
+            )}
+            {contact.studio && (
+              <div>
+                <dt className="text-xs uppercase tracking-[0.2em] text-mute mb-1">
+                  Studio
+                </dt>
+                <dd className="text-mute">{contact.studio}</dd>
+              </div>
+            )}
+            {contact.socials.length > 0 && (
+              <div>
+                <dt className="text-xs uppercase tracking-[0.2em] text-mute mb-1">
+                  Social
+                </dt>
+                <dd className="flex flex-wrap gap-6 mt-1">
+                  {contact.socials.map((s) => (
+                    <a
+                      key={s.url}
+                      href={s.url}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="hover:text-brass transition-colors"
+                    >
+                      {s.label}
+                    </a>
+                  ))}
+                </dd>
+              </div>
+            )}
           </dl>
         </div>
 
-        <ContactForm />
+        <ContactForm email={contact.email} />
       </div>
     </div>
   );

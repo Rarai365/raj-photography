@@ -1,0 +1,142 @@
+{
+  "items": [
+    {
+      "image": "/images/work/portrait-01.jpg",
+      "title": "In Prayer",
+      "category": "portrait",
+      "featured": true
+    },
+    {
+      "image": "/images/work/portrait-02.jpg",
+      "title": "Portrait in White",
+      "category": "portrait",
+      "featured": false
+    },
+    {
+      "image": "/images/work/portrait-03.jpg",
+      "title": "Grandmother & Child",
+      "category": "portrait",
+      "featured": false
+    },
+    {
+      "image": "/images/work/portrait-04.jpg",
+      "title": "Tassels & Silver",
+      "category": "portrait",
+      "featured": true
+    },
+    {
+      "image": "/images/work/portrait-05.jpg",
+      "title": "Festival Portrait I",
+      "category": "portrait",
+      "featured": false
+    },
+    {
+      "image": "/images/work/portrait-06.jpg",
+      "title": "Festival Portrait II",
+      "category": "portrait",
+      "featured": false
+    },
+    {
+      "image": "/images/work/portrait-07.jpg",
+      "title": "Festival Portrait III",
+      "category": "portrait",
+      "featured": true
+    },
+    {
+      "image": "/images/work/portrait-08.jpg",
+      "title": "Festival Portrait IV",
+      "category": "portrait",
+      "featured": false
+    },
+    {
+      "image": "/images/work/portrait-09.jpg",
+      "title": "Festival Portrait V",
+      "category": "portrait",
+      "featured": false
+    },
+    {
+      "image": "/images/work/portrait-10.jpg",
+      "title": "Holding Tassels",
+      "category": "portrait",
+      "featured": true
+    },
+    {
+      "image": "/images/work/portrait-11.jpg",
+      "title": "Full Regalia",
+      "category": "portrait",
+      "featured": false
+    },
+    {
+      "image": "/images/work/portrait-12.jpg",
+      "title": "Festival Portrait VI",
+      "category": "portrait",
+      "featured": false
+    },
+    {
+      "image": "/images/work/group-01.jpg",
+      "title": "The Full Group",
+      "category": "group",
+      "featured": true
+    },
+    {
+      "image": "/images/work/group-02.jpg",
+      "title": "Friends in Dress",
+      "category": "group",
+      "featured": false
+    },
+    {
+      "image": "/images/work/group-03.jpg",
+      "title": "Gathered",
+      "category": "group",
+      "featured": false
+    },
+    {
+      "image": "/images/work/group-04.jpg",
+      "title": "Wide Group",
+      "category": "group",
+      "featured": true
+    },
+    {
+      "image": "/images/work/group-05.jpg",
+      "title": "Everyone Together",
+      "category": "group",
+      "featured": false
+    },
+    {
+      "image": "/images/work/group-06.jpg",
+      "title": "Kneeling Row",
+      "category": "group",
+      "featured": false
+    },
+    {
+      "image": "/images/work/ceremony-01.jpg",
+      "title": "Tying the Turban I",
+      "category": "ceremony",
+      "featured": false
+    },
+    {
+      "image": "/images/work/ceremony-02.jpg",
+      "title": "Tying the Turban II",
+      "category": "ceremony",
+      "featured": false
+    },
+    {
+      "image": "/images/work/candid-01.jpg",
+      "title": "Walking Off",
+      "category": "candid",
+      "featured": false
+    },
+    {
+      "image": "/images/work/candid-02.jpg",
+      "title": "From Behind",
+      "category": "candid",
+      "featured": false
+    },
+    {
+      "image": "/images/work/candid-03.jpg",
+      "title": "Between Moments",
+      "category": "candid",
+      "featured": false
+    }
+  ]
+}

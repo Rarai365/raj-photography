@@ -1,0 +1,9 @@
+{
+  "heading": "A collection of work across portrait, group, ceremony, and candid moments.",
+  "categories": [
+    { "slug": "portrait", "label": "Portrait" },
+    { "slug": "group", "label": "Group" },
+    { "slug": "ceremony", "label": "Ceremony" },
+    { "slug": "candid", "label": "Candid" }
+  ]
+}

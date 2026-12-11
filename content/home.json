@@ -1,0 +1,22 @@
+{
+  "background": "/images/work/group-05.jpg",
+  "eyebrow": "Photography Studio",
+  "heading_line_1": "Light, held still —",
+  "heading_line_2": "Raj Photography.",
+  "intro": "Portraits, group moments, ceremony, and candid documentary work rooted in patience, natural light, and honest moments.",
+  "featured_heading": "Featured Work",
+  "services": [
+    {
+      "title": "On location or in studio",
+      "text": "Shoots tailored to the story — natural settings or controlled light, whichever serves the frame."
+    },
+    {
+      "title": "Careful, unhurried editing",
+      "text": "Every set is hand-graded for tone and consistency before delivery."
+    },
+    {
+      "title": "Full-resolution delivery",
+      "text": "Private online gallery with print-ready files, delivered within two weeks."
+    }
+  ]
+}

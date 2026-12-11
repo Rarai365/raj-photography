@@ -2,9 +2,15 @@
 
 import { useState } from 'react';
 import PhotoCard from './PhotoCard';
-import { categories, photos, type Category } from '@/lib/photos';
+import type { Category, Photo } from '@/lib/photos';
 
-export default function Gallery() {
+export default function Gallery({
+  photos,
+  categories,
+}: {
+  photos: Photo[];
+  categories: { slug: string; label: string }[];
+}) {
   const [active, setActive] = useState<Category | 'all'>('all');
 
   const visible =

@@ -2,9 +2,7 @@
 
 import { useState, type FormEvent } from 'react';
 
-const CONTACT_EMAIL = 'rajeshbantawarai90@gmail.com';
-
-export default function ContactForm() {
+export default function ContactForm({ email: contactEmail }: { email: string }) {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [message, setMessage] = useState('');
@@ -13,7 +11,7 @@ export default function ContactForm() {
     e.preventDefault();
     const subject = encodeURIComponent(`Inquiry from ${name || 'website'}`);
     const body = encodeURIComponent(`${message}\n\n— ${name} (${email})`);
-    window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
+    window.location.href = `mailto:${contactEmail}?subject=${subject}&body=${body}`;
   }
 
   const inputClass =

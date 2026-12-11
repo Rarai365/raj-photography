@@ -1,3 +1,5 @@
+import { contactContent as contact } from '@/lib/content';
+
 export default function Footer() {
   const year = new Date().getFullYear();
   return (
@@ -10,16 +12,23 @@ export default function Footer() {
           <p className="text-xs text-mute mt-1">Photography &amp; visual studies</p>
         </div>
 
-        <div className="flex gap-8 text-xs uppercase tracking-[0.2em] text-mute">
-          <a href="mailto:rajeshbantawarai90@gmail.com" className="hover:text-brass transition-colors">
-            Email
-          </a>
-          <a href="https://www.instagram.com/immmrajesh_rai/" target="_blank" rel="noreferrer" className="hover:text-brass transition-colors">
-            Instagram
-          </a>
-          <a href="https://www.behance.net" target="_blank" rel="noreferrer" className="hover:text-brass transition-colors">
-            Behance
-          </a>
+        <div className="flex flex-wrap gap-8 text-xs uppercase tracking-[0.2em] text-mute">
+          {contact.email && (
+            <a href={`mailto:${contact.email}`} className="hover:text-brass transition-colors">
+              Email
+            </a>
+          )}
+          {contact.socials.map((s) => (
+            <a
+              key={s.url}
+              href={s.url}
+              target="_blank"
+              rel="noreferrer"
+              className="hover:text-brass transition-colors"
+            >
+              {s.label}
+            </a>
+          ))}
         </div>
 
         <p className="text-xs text-mute">&copy; {year} Raj Photography</p>

@@ -1,0 +1,149 @@
+# ---------------------------------------------------------------------------
+# Admin screen configuration (Sveltia CMS) for Raj Photography.
+# Each "collection" below becomes a section in /admin with ready-made forms.
+# Saving in the admin commits the change to GitHub; Vercel then redeploys.
+# ---------------------------------------------------------------------------
+
+backend:
+  name: github
+  repo: Rarai365/raj-photography
+  branch: main
+  commit_messages:
+    create: "Admin: add {{collection}} “{{slug}}”"
+    update: "Admin: update {{collection}} “{{slug}}”"
+    delete: "Admin: delete {{collection}} “{{slug}}”"
+    uploadMedia: "Admin: upload “{{path}}”"
+    deleteMedia: "Admin: delete “{{path}}”"
+
+# New uploads land here. (Your original photos stay in /images/work.)
+media_folder: public/images/uploads
+public_folder: /images/uploads
+
+media_libraries:
+  default:
+    config:
+      # Clean file names (no spaces / odd characters) so links never break.
+      slugify_filename: true
+      # Shrink big camera files on upload: max 2560px on the long edge,
+      # converted to WebP. Keeps the site fast and the repo small.
+      transformations:
+        raster_image:
+          format: webp
+          quality: 85
+          width: 2560
+          height: 2560
+
+collections:
+  # ------------------------------------------------------------------ Photos
+  - name: photos
+    label: Photos
+    icon: photo_library
+    files:
+      - name: photos
+        label: Gallery photos
+        file: content/photos.json
+        description: >-
+          Every photo on the Work page. Add Photo to upload a new one, use the
+          bin icon to remove one, drag to reorder. Tick "Show on Home page" for
+          the Featured Work section.
+        fields:
+          - label: Photos
+            name: items
+            widget: list
+            label_singular: Photo
+            add_to_top: true
+            summary: "{{fields.title}} — {{fields.category}}"
+            fields:
+              - { name: image, label: Photo, widget: image, choose_url: false }
+              - { name: title, label: Title, widget: string }
+              - name: category
+                label: Category
+                widget: relation
+                collection: settings
+                file: gallery
+                value_field: "{{categories.*.slug}}"
+                display_fields: ["{{categories.*.label}}"]
+                search_fields: ["{{categories.*.label}}"]
+                hint: "Need a new category? Add it under Site settings → Gallery page & categories first."
+              - { name: featured, label: Show on Home page, widget: boolean, default: false, required: false }
+
+  # ------------------------------------------------------------------- Pages
+  - name: pages
+    label: Pages
+    icon: description
+    files:
+      - name: home
+        label: Home page
+        file: content/home.json
+        fields:
+          - { name: background, label: Background photo (big hero image), widget: image, hint: "Landscape photos work best." }
+          - { name: eyebrow, label: Small text above heading, widget: string }
+          - { name: heading_line_1, label: Heading — line 1, widget: string }
+          - { name: heading_line_2, label: Heading — line 2, widget: string, required: false }
+          - { name: intro, label: Intro paragraph, widget: text }
+          - { name: featured_heading, label: Featured section title, widget: string }
+          - label: Services (the 3 numbered blocks)
+            name: services
+            widget: list
+            summary: "{{fields.title}}"
+            fields:
+              - { name: title, label: Title, widget: string }
+              - { name: text, label: Description, widget: text }
+
+      - name: about
+        label: About page
+        file: content/about.json
+        fields:
+          - { name: heading, label: Heading, widget: string }
+          - { name: image, label: Side photo, widget: image, required: false }
+          - label: Paragraphs
+            name: paragraphs
+            widget: list
+            field: { name: paragraph, label: Paragraph, widget: text }
+          - label: Timeline
+            name: timeline
+            widget: list
+            summary: "{{fields.year}} — {{fields.event}}"
+            fields:
+              - { name: year, label: Year, widget: string }
+              - { name: event, label: What happened, widget: text }
+          - label: Kit / equipment
+            name: kit
+            widget: list
+            field: { name: item, label: Item, widget: string }
+
+      - name: contact
+        label: Contact info
+        file: content/contact.json
+        fields:
+          - { name: heading, label: Heading, widget: string }
+          - { name: intro, label: Intro paragraph, widget: text }
+          - { name: email, label: Email (also used by the enquiry form), widget: string }
+          - { name: phone, label: Phone (leave empty to hide), widget: string, required: false }
+          - { name: studio, label: Studio / location line, widget: string, required: false }
+          - label: Social links (shown on Contact page and footer)
+            name: socials
+            widget: list
+            summary: "{{fields.label}}"
+            fields:
+              - { name: label, label: Name (e.g. Instagram), widget: string }
+              - { name: url, label: Link, widget: string }
+
+  # ---------------------------------------------------------------- Settings
+  - name: settings
+    label: Site settings
+    icon: settings
+    files:
+      - name: gallery
+        label: Gallery page & categories
+        file: content/gallery.json
+        fields:
+          - { name: heading, label: Work page heading, widget: text }
+          - label: Categories (the filter buttons on the Work page)
+            name: categories
+            widget: list
+            summary: "{{fields.label}}"
+            hint: "Short code is saved on each photo — don't change it once photos use it."
+            fields:
+              - { name: label, label: Button label, widget: string }
+              - { name: slug, label: Short code (lowercase, no spaces), widget: string, pattern: ["^[a-z0-9-]+$", "Lowercase letters, numbers and dashes only"] }
